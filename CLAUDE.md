@@ -22,3 +22,12 @@ Prices always go through `formatPrice` (3 decimals, e.g. "48.500 DT").
 - Product does not exist: create it in `src/data/products.ts` (same folder style), describe only
   what is visible in the photo, translate it into fr/en/ar, and ask the owner only for a missing price.
 - Then run `npm run build` and check the site.
+
+## Photo loading (keep it fast on phones)
+
+- Only `public/images/` is edited by hand. `scripts/optimize-images.mjs` (runs before `dev` and
+  `build`) makes WebP versions in `public/generated/` (not committed, content-hashed names, cached
+  one year by `vercel.json`). Never reference `public/generated/` paths directly in code.
+- Photos are shown with `SmartImage` (srcset + `sizes`); keep passing the right `sizes` for new layouts.
+- Cards preload their other color/option/gallery photos near the screen (`src/utils/preload.ts`),
+  except with data saver on. Photo changes crossfade in 150 ms, never showing an empty card.

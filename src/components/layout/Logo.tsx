@@ -1,10 +1,12 @@
 import { siteConfig } from '@/config/site';
-import { resolveImage } from '@/utils/images';
+import { getSrcSet, resolveImage } from '@/utils/images';
 
 interface LogoProps {
   className?: string;
   /** Tailwind height class for the logo image, e.g. "h-12". */
   imageClassName?: string;
+  /** Displayed width of the logo, e.g. "56px" (to load its small version). */
+  sizes?: string;
   light?: boolean;
 }
 
@@ -12,7 +14,7 @@ interface LogoProps {
  * Shows the official logo from public/images/logo/logo.png.
  * Until it is added, a simple text version of the brand name is displayed.
  */
-export function Logo({ className = '', imageClassName = 'h-12', light = false }: LogoProps) {
+export function Logo({ className = '', imageClassName = 'h-12', sizes = '48px', light = false }: LogoProps) {
   const logo = resolveImage(siteConfig.logo);
 
   if (logo) {
@@ -20,6 +22,8 @@ export function Logo({ className = '', imageClassName = 'h-12', light = false }:
     return (
       <img
         src={logo}
+        srcSet={getSrcSet(logo)}
+        sizes={sizes}
         alt={siteConfig.brandName}
         width={600}
         height={600}

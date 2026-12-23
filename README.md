@@ -23,6 +23,7 @@ Then open **http://localhost:5173** in your browser. Press `Ctrl + C` in PowerSh
 | `npm run dev` | Starts the website locally with live reload |
 | `npm run build` | Checks for errors and creates the final website in `dist/` (ready to host) |
 | `npm run preview` | Previews the built `dist/` version at http://localhost:4173 |
+| `npm run images` | Makes the small, fast photo versions (runs by itself before `dev` and `build`) |
 
 ---
 
@@ -81,8 +82,14 @@ must never be cropped, write it as `{ src: '…/product-4.jpg', fit: 'contain' }
   (e.g. `hero.png` works for `hero.jpg`).
 - Use lowercase names with no spaces.
 - Photos are displayed in a **4:5 portrait frame** and cropped from the center (`object-fit: cover`),
-  so keep the product in the middle of the picture. Ideal size: ~1200 × 1500 px, under ~400 KB.
-  To shrink large phone photos, you can use a free tool like squoosh.app.
+  so keep the product in the middle of the picture. Ideal size: ~1200 × 1500 px or larger.
+- **No need to shrink photos yourself.** `npm run dev` and `npm run build` automatically make small
+  WebP versions (480, 800 and 1200 px wide) in `public/generated/`, and each phone downloads only the
+  size it needs. Your original files are never changed. When you replace a photo, its old versions
+  are deleted and new names are used, so visitors never see the old photo. `public/generated/` is
+  not saved in git: it is recreated on every build (also on Vercel).
+- While a visitor looks at a product, the photos of its other colors, options and gallery are loaded
+  in advance, so switching is instant (not when the phone's data saver is on).
 - The logo is shown as-is (never stretched). A transparent PNG looks best. It is also used as the
   browser tab icon once added. Until then, the brand name is shown as text.
 - Each image folder contains a `PLACE-IMAGES-HERE.txt` reminder.
@@ -167,7 +174,10 @@ is remembered. Arabic switches the whole page to right-to-left.
 yarn-corner-website/
 ├── public/
 │   ├── favicon.svg              # temporary tab icon (replaced by your logo automatically)
-│   └── images/                  # ← YOUR PHOTOS GO HERE (see section 2)
+│   ├── images/                  # ← YOUR PHOTOS GO HERE (see section 2)
+│   └── generated/               # small WebP versions, made automatically (do not edit)
+├── scripts/optimize-images.mjs  # makes the small photo versions
+├── vercel.json                  # long browser cache for photos and site files
 ├── src/
 │   ├── config/site.ts           # ← WhatsApp, Instagram, logo/hero paths
 │   ├── data/products.ts         # ← products, prices, colors, descriptions (fr/en/ar)

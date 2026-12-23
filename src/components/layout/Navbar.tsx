@@ -42,7 +42,7 @@ export function Navbar() {
     >
       <nav className="container-page flex h-[72px] items-center justify-between gap-3" aria-label={t.navAria.main}>
         <a href="#home" className="shrink-0" onClick={() => setOpen(false)} aria-label={t.navAria.home(siteConfig.brandName)}>
-          <Logo imageClassName="h-14 shadow-soft" />
+          <Logo imageClassName="h-14 shadow-soft" sizes="56px" />
         </a>
 
         {/* Desktop links */}

@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="bg-burgundy-dark text-cream">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo light imageClassName="h-24" />
+          <Logo light imageClassName="h-24" sizes="96px" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/70">{t.footer.tagline}</p>
         </div>
 

@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { useI18n } from '@/i18n/LanguageProvider';
-import { resolveImage } from '@/utils/images';
+import { getSrcSet, imageSizes, resolveImage } from '@/utils/images';
 import { SmartImage } from '@/components/ui/SmartImage';
 
 export function Hero() {
@@ -19,6 +19,8 @@ export function Hero() {
           {logo && (
             <img
               src={logo}
+              srcSet={getSrcSet(logo)}
+              sizes="(min-width: 640px) 128px, 112px"
               alt=""
               aria-hidden="true"
               width={600}
@@ -46,7 +48,7 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-[26rem] animate-fade-up [animation-delay:150ms]">
           <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2.5rem] border border-soft-rose/70 sm:translate-x-5 sm:translate-y-5 rtl:-translate-x-4 sm:rtl:-translate-x-5" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2.5rem] border-4 border-white bg-blush shadow-lift">
-            <SmartImage src={siteConfig.heroImage} alt={t.hero.imageAlt} priority placeholderLabel={t.hero.placeholder} />
+            <SmartImage src={siteConfig.heroImage} alt={t.hero.imageAlt} priority sizes={imageSizes.hero} placeholderLabel={t.hero.placeholder} />
           </div>
         </div>
       </div>

@@ -6,10 +6,12 @@ interface ColorSelectorProps {
   colors: ProductColor[];
   value?: string;
   onChange: (colorId: string) => void;
+  /** The customer points at, touches or focuses a choice (used to load its photo in advance). */
+  onPreview?: (id: string) => void;
 }
 
 /** Round color swatches built on native radio buttons (keyboard accessible). */
-export function ColorSelector({ productId, colors, value, onChange }: ColorSelectorProps) {
+export function ColorSelector({ productId, colors, value, onChange, onPreview }: ColorSelectorProps) {
   const { t, tr } = useI18n();
   const selected = colors.find((c) => c.id === value);
   return (
@@ -19,13 +21,20 @@ export function ColorSelector({ productId, colors, value, onChange }: ColorSelec
       </legend>
       <div className="mt-2.5 flex flex-wrap gap-2.5">
         {colors.map((color) => (
-          <label key={color.id} title={tr(color.name)} className="cursor-pointer">
+          <label
+            key={color.id}
+            title={tr(color.name)}
+            className="cursor-pointer"
+            onPointerEnter={() => onPreview?.(color.id)}
+            onPointerDown={() => onPreview?.(color.id)}
+          >
             <input
               type="radio"
               name={`${productId}-color`}
               value={color.id}
               checked={value === color.id}
               onChange={() => onChange(color.id)}
+              onFocus={() => onPreview?.(color.id)}
               className="peer sr-only"
             />
             <span className="sr-only">{tr(color.name)}</span>

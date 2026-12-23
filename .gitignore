@@ -31,3 +31,6 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Small photo versions (recreate with: npm run images, also runs before dev and build)
+public/generated/

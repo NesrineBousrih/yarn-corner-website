@@ -7,6 +7,8 @@ interface OptionSelectorProps {
   option: ProductOption;
   value?: string;
   onChange: (choiceId: string) => void;
+  /** The customer points at, touches or focuses a choice (used to load its photo in advance). */
+  onPreview?: (id: string) => void;
 }
 
 /**
@@ -15,7 +17,7 @@ interface OptionSelectorProps {
  * - More choices (e.g. keychain designs): compact pills that wrap; the price is only shown
  *   under each pill when the choices do not all cost the same.
  */
-export function OptionSelector({ productId, option, value, onChange }: OptionSelectorProps) {
+export function OptionSelector({ productId, option, value, onChange, onPreview }: OptionSelectorProps) {
   const { lang, tr } = useI18n();
   const compact = option.choices.length > 2;
   const samePrice = option.choices.every((c) => c.price === option.choices[0]?.price);
@@ -25,13 +27,19 @@ export function OptionSelector({ productId, option, value, onChange }: OptionSel
       <legend className="text-xs tracking-[0.18em] text-muted uppercase">{tr(option.label)}</legend>
       <div className={compact ? 'mt-2.5 flex flex-wrap gap-2' : 'mt-2.5 grid grid-cols-2 gap-1 rounded-2xl bg-petal p-1'}>
         {option.choices.map((choice) => (
-          <label key={choice.id} className="cursor-pointer">
+          <label
+            key={choice.id}
+            className="cursor-pointer"
+            onPointerEnter={() => onPreview?.(choice.id)}
+            onPointerDown={() => onPreview?.(choice.id)}
+          >
             <input
               type="radio"
               name={`${productId}-option`}
               value={choice.id}
               checked={value === choice.id}
               onChange={() => onChange(choice.id)}
+              onFocus={() => onPreview?.(choice.id)}
               className="peer sr-only"
             />
             {compact ? (

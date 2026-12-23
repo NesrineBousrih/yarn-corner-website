@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ShoppingBag } from 'lucide-react';
-import type { Product } from '@/types/product';
+import type { Product, ProductImage } from '@/types/product';
+import { imageSizes } from '@/utils/images';
+import { prefersSavingData, preloadImage, preloadInOrder } from '@/utils/preload';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { formatPrice, getOrderChannel, getPrice } from '@/utils/order';
 import { useOrder } from '@/hooks/useOrder';
@@ -24,11 +26,32 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
   const colors = product.colors ?? [];
   const selectedColor = colors.find((c) => c.id === colorId);
   const selectedChoice = product.option?.choices.find((c) => c.id === optionChoiceId);
-  // Photos: a choice with its own photos (e.g. a shape) wins, then the color, then the product.
-  const images = selectedChoice?.images ?? selectedColor?.images ?? product.images ?? [];
+  const images = photosFor(product, colorId, optionChoiceId);
   // Going back to the first photo when the photos change: on a color change, and on a choice
   // change only for choices that have their own photos (the clutch strap does not reset it).
   const galleryKey = `${colorId ?? 'default'}|${selectedChoice?.images ? selectedChoice.id : ''}`;
+  const sizes = wide ? imageSizes.wide : imageSizes.card;
+
+  // Load in advance the first photo of every other color, model or shape, once the card is near
+  // the screen and its own photo has loaded (not on Data Saver). Far away cards load nothing.
+  const cardRef = useRef<HTMLElement>(null);
+  const near = useNearScreen(cardRef);
+  const [photoLoaded, setPhotoLoaded] = useState(false);
+  useEffect(() => {
+    if (!near || !photoLoaded || prefersSavingData()) return;
+    const others = [
+      ...colors.map((c) => firstSrc(photosFor(product, c.id, optionChoiceId))),
+      ...(product.option?.choices ?? []).map((ch) => firstSrc(photosFor(product, colorId, ch.id))),
+    ];
+    let cancelled = false;
+    preloadInOrder(others, sizes, () => cancelled);
+    return () => {
+      cancelled = true;
+    };
+  }, [near, photoLoaded, colorId, optionChoiceId, sizes]);
+  /** The customer points at or touches a color or option: start loading its photo right away. */
+  const warmColor = (id: string) => preloadImage(firstSrc(photosFor(product, id, optionChoiceId)), sizes, 'high');
+  const warmChoice = (id: string) => preloadImage(firstSrc(photosFor(product, colorId, id)), sizes, 'high');
   const description = selectedColor?.description ?? product.description;
   const price = getPrice(product, optionChoiceId, colorId);
   const priceText = formatPrice(price, lang);
@@ -39,13 +62,17 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
 
   return (
     <article
+      ref={cardRef}
       className={`group flex flex-col overflow-hidden rounded-[1.75rem] border border-blush/70 bg-white shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift ${
         wide ? 'md:flex-row' : ''
       }`}
     >
       <div className={`relative aspect-[4/5] overflow-hidden bg-petal ${wide ? 'md:aspect-auto md:min-h-[34rem] md:w-2/5 md:shrink-0' : ''}`}>
         <ProductGallery
-          key={galleryKey}
+          resetKey={galleryKey}
+          sizes={sizes}
+          preload={near}
+          onImageLoad={() => setPhotoLoaded(true)}
           images={images}
           alt={imageAlt}
           name={name}
@@ -72,7 +99,7 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
           <p className="mt-2 text-sm leading-relaxed text-muted" aria-live="polite">{tr(description)}</p>
         </div>
 
-        {colors.length > 1 && <ColorSelector productId={product.id} colors={colors} value={colorId} onChange={setColorId} />}
+        {colors.length > 1 && <ColorSelector productId={product.id} colors={colors} value={colorId} onChange={setColorId} onPreview={warmColor} />}
 
         {colors.length === 1 && (
           <p className="flex items-center gap-2 text-xs tracking-[0.18em] text-muted uppercase">
@@ -83,7 +110,7 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
         )}
 
         {product.option && (
-          <OptionSelector productId={product.id} option={product.option} value={optionChoiceId} onChange={setOptionChoiceId} />
+          <OptionSelector productId={product.id} option={product.option} value={optionChoiceId} onChange={setOptionChoiceId} onPreview={warmChoice} />
         )}
 
         <button
@@ -105,4 +132,41 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
       </div>
     </article>
   );
+}
+
+/** Photos of a product for a color and option: a choice with its own photos (e.g. a shape) wins, then the color, then the product. */
+function photosFor(product: Product, colorId?: string, choiceId?: string): ProductImage[] {
+  const choice = product.option?.choices.find((c) => c.id === choiceId);
+  const color = product.colors?.find((c) => c.id === colorId);
+  return choice?.images ?? color?.images ?? product.images ?? [];
+}
+
+function firstSrc(images: ProductImage[]): string | undefined {
+  const first = images[0];
+  return typeof first === 'string' ? first : first?.src;
+}
+
+/** Becomes true (and stays true) once the element is within about one screen of the viewport. */
+function useNearScreen(ref: RefObject<HTMLElement | null>): boolean {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '50% 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, near]);
+  return near;
 }

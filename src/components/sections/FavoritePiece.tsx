@@ -2,6 +2,7 @@ import { ArrowRight, Heart } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { SmartImage } from '@/components/ui/SmartImage';
+import { imageSizes } from '@/utils/images';
 
 export function FavoritePiece() {
   const { t } = useI18n();
@@ -16,7 +17,7 @@ export function FavoritePiece() {
           <div className="relative mx-auto w-full max-w-lg">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[2.25rem] border border-soft-rose/50 sm:-inset-4" />
             <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-blush shadow-soft">
-              <SmartImage src={siteConfig.favoriteImage} alt={t.favourite.imageAlt} />
+              <SmartImage src={siteConfig.favoriteImage} alt={t.favourite.imageAlt} sizes={imageSizes.favourite} />
             </div>
             <span className="absolute -top-4 -end-2 grid size-14 place-items-center rounded-full bg-burgundy text-cream shadow-lift sm:-end-4">
               <Heart size={22} fill="currentColor" strokeWidth={0} />
