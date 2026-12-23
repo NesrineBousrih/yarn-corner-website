@@ -47,19 +47,22 @@ the card, in that order, once they are listed in `src/data/products.ts`.
 | Clutch – Green | `clutch/green/product.jpg` + `product-2.jpg` | 48.500 / 50.500 DT |
 | Clutch – Black | `clutch/black/product.jpg` | 48.500 / 50.500 DT |
 | Clutch – Pink | `clutch/pink/product.jpg` | 48.500 / 50.500 DT |
+| Clutch – Brown | `clutch/brown/product.jpg` | 48.500 / 50.500 DT |
 | Fringe bag – Brick red (shown first) | `fringe-bag/brick-red/product.jpg` | 37.900 DT |
 | Fringe bag – Sky blue | `fringe-bag/sky-blue/product.jpg` | 37.900 DT |
 | Fringe bag – Black | `fringe-bag/black/product.jpg` | 37.900 DT |
 | Lemon yellow bag | `lemon-yellow-bag/product.jpg` + `product-2.jpg` | 35.500 DT |
 | Brown bag | `brown-bag/product.jpg` | 32.900 DT |
-| Brown mini bag | `brown-mini-bag/product.jpg` + `product-2.jpg` | 50.500 DT |
+| Brown mini bag – Square (shown first) | `brown-mini-bag/product.jpg` + `product-2.jpg` | 50.500 DT |
+| Brown mini bag – Oval | `brown-mini-bag/oval/product.jpg` + `product-2.jpg` | 50.500 DT |
 | Green bag | `green-bag/product.jpg` + `product-2.jpg` + `product-3.jpg` + `product-4.jpg` (collage, shown whole) | 68.500 DT |
 | Royal blue bag | `blue-bag/product.jpg` | 29.900 DT |
 | White bag | `white-bag/product.jpg` + `product-2.jpg` | Price on request |
 | Burgundy bag | `burgundy-bag/product.jpg` | 42.700 DT |
 | Flower belt (Accessories) | `flower-belt/product.jpg` | 15.700 DT |
 | Crochet wrist cuffs (Accessories) | `wrist-cuffs/product.jpg` + `product-2.jpg` | 23.500 DT |
-| Baby set (Baby) | `baby-set/product.jpg` | 31.800 DT |
+| Baby set – Red (Baby) | `baby-set/product.jpg` | 31.800 DT |
+| Baby set – White (Baby) | `baby-set/white/product.jpg` | 53.300 DT |
 
 Paths without a folder prefix are inside `public/images/products/`.
 
@@ -127,6 +130,8 @@ Every text is written in the three languages: `{ fr: '…', en: '…', ar: '…'
   follows the chosen color (like the clutch and the fringe bag).
 - The clutch's strap option is defined there too (48.500 DT without strap / 50.500 DT with strap); the price
   on the card and in the order message updates automatically.
+- An option choice can have its own `images` (like the mini bag's square and oval shapes): picking it
+  changes the photos. A color can have its own `price` and `description` (like the white baby set).
 
 ---
 

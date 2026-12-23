@@ -23,8 +23,14 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
 
   const colors = product.colors ?? [];
   const selectedColor = colors.find((c) => c.id === colorId);
-  const images = selectedColor?.images ?? product.images ?? [];
-  const price = getPrice(product, optionChoiceId);
+  const selectedChoice = product.option?.choices.find((c) => c.id === optionChoiceId);
+  // Photos: a choice with its own photos (e.g. a shape) wins, then the color, then the product.
+  const images = selectedChoice?.images ?? selectedColor?.images ?? product.images ?? [];
+  // Going back to the first photo when the photos change: on a color change, and on a choice
+  // change only for choices that have their own photos (the clutch strap does not reset it).
+  const galleryKey = `${colorId ?? 'default'}|${selectedChoice?.images ? selectedChoice.id : ''}`;
+  const description = selectedColor?.description ?? product.description;
+  const price = getPrice(product, optionChoiceId, colorId);
   const priceText = formatPrice(price, lang);
   const channel = getOrderChannel();
   const name = tr(product.name);
@@ -38,9 +44,8 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
       }`}
     >
       <div className={`relative aspect-[4/5] overflow-hidden bg-petal ${wide ? 'md:aspect-auto md:min-h-[34rem] md:w-2/5 md:shrink-0' : ''}`}>
-        {/* key = color: changing the color goes back to the first photo */}
         <ProductGallery
-          key={colorId ?? 'default'}
+          key={galleryKey}
           images={images}
           alt={imageAlt}
           name={name}
@@ -64,7 +69,7 @@ export function ProductCard({ product, wide = false }: ProductCardProps) {
               </p>
             )}
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{tr(product.description)}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted" aria-live="polite">{tr(description)}</p>
         </div>
 
         {colors.length > 1 && <ColorSelector productId={product.id} colors={colors} value={colorId} onChange={setColorId} />}

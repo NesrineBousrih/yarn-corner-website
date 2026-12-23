@@ -16,6 +16,10 @@ export interface ProductColor {
   swatch: string;
   /** Photos for this color, relative to /public. Falls back to the product photos. */
   images?: ProductImage[];
+  /** Description for this color when it differs from the product's (e.g. a different set). */
+  description?: Localized;
+  /** Price in DT for this color when it differs from the product's price. */
+  price?: number;
 }
 
 export interface ProductOptionChoice {
@@ -23,10 +27,15 @@ export interface ProductOptionChoice {
   label: Localized;
   /** Full price in DT when this choice is selected. */
   price: number;
+  /**
+   * Photos for this choice (e.g. a different shape). When set, they replace the color/product
+   * photos and picking this choice goes back to the first photo.
+   */
+  images?: ProductImage[];
 }
 
 export interface ProductOption {
-  /** e.g. "Shoulder strap" */
+  /** e.g. "Shoulder strap" or "Shape" */
   label: Localized;
   choices: ProductOptionChoice[];
 }

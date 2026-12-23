@@ -15,17 +15,22 @@ export interface OrderSelection {
 export const formatPrice = (value: number | undefined, lang: Lang) =>
   value === undefined ? messages[lang].product.priceOnRequest : `${value.toFixed(3)} DT`;
 
-/** Price of a product, taking the selected option (e.g. strap) into account. Undefined = on request. */
-export function getPrice(product: Product, optionChoiceId?: string): number | undefined {
+/**
+ * Price of a product for the current selection. Undefined = on request.
+ * The selected option choice (e.g. strap) wins, then the selected color, then the product price.
+ */
+export function getPrice(product: Product, optionChoiceId?: string, colorId?: string): number | undefined {
   const choice = product.option?.choices.find((c) => c.id === optionChoiceId);
-  return choice ? choice.price : product.price;
+  if (choice) return choice.price;
+  const color = product.colors?.find((c) => c.id === colorId);
+  return color?.price ?? product.price;
 }
 
 export function buildOrderMessage({ product, colorId, optionChoiceId }: OrderSelection, lang: Lang): string {
   const t = messages[lang].order;
   const color = product.colors?.find((c) => c.id === colorId) ?? (product.colors?.length === 1 ? product.colors[0] : undefined);
   const choice = product.option?.choices.find((c) => c.id === optionChoiceId);
-  const price = getPrice(product, optionChoiceId);
+  const price = getPrice(product, optionChoiceId, color?.id);
 
   const line = (label: string, value: string) => `• ${label}${t.separator}${value}`;
 

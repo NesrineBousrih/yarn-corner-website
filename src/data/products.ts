@@ -24,9 +24,9 @@ export const products: Product[] = [
     name: { fr: 'Pochette', en: 'Clutch', ar: 'حقيبة كلاتش' },
     category: 'clutches',
     description: {
-      fr: "Une pochette au crochet à la forme douce et arrondie, ornée d'une petite plaque dorée. Disponible en cinq couleurs, avec ou sans bandoulière.",
-      en: 'A crochet clutch with a soft, rounded shape and a little gold label. Available in five colors, with or without a shoulder strap.',
-      ar: 'حقيبة كلاتش من الكروشيه بشكل ناعم مستدير وشارة ذهبية صغيرة. متوفرة بخمسة ألوان، مع حزام كتف أو بدونه.',
+      fr: "Une pochette au crochet à la forme douce et arrondie, ornée d'une petite plaque dorée. Disponible en six couleurs, avec ou sans bandoulière.",
+      en: 'A crochet clutch with a soft, rounded shape and a little gold label. Available in six colors, with or without a shoulder strap.',
+      ar: 'حقيبة كلاتش من الكروشيه بشكل ناعم مستدير وشارة ذهبية صغيرة. متوفرة بستة ألوان، مع حزام كتف أو بدونه.',
     },
     price: 48.5,
     colors: [
@@ -35,6 +35,13 @@ export const products: Product[] = [
       { id: 'green', name: { fr: 'Vert', en: 'Green', ar: 'أخضر' }, swatch: '#4F6B2C', images: [img('clutch/green/product.jpg'), img('clutch/green/product-2.jpg')] },
       { id: 'black', name: { fr: 'Noir', en: 'Black', ar: 'أسود' }, swatch: '#1E1C1E', images: [img('clutch/black/product.jpg')] },
       { id: 'pink', name: { fr: 'Rose', en: 'Pink', ar: 'وردي' }, swatch: '#C88E97', images: [img('clutch/pink/product.jpg')] },
+      {
+        id: 'brown',
+        name: { fr: 'Marron', en: 'Brown', ar: 'بني' },
+        swatch: '#5F3C33',
+        // Landscape photo with the clutch right of center: keep it whole in narrow frames.
+        images: [{ src: img('clutch/brown/product.jpg'), position: '57% center' }],
+      },
     ],
     option: {
       label: { fr: 'Bandoulière', en: 'Shoulder strap', ar: 'حزام الكتف' },
@@ -94,13 +101,31 @@ export const products: Product[] = [
     name: { fr: 'Mini sac marron', en: 'Brown Mini Bag', ar: 'حقيبة صغيرة بنية' },
     category: 'bags',
     description: {
-      fr: 'Un petit sac à main au crochet marron chocolat, avec des anses tressées et un nœud de chaque côté.',
-      en: 'A little chocolate-brown crochet handbag with braided handles and a bow on each side.',
-      ar: 'حقيبة يد صغيرة من الكروشيه بلون بني شوكولاتة، بمقابض مضفّرة وفيونكة على كل جانب.',
+      fr: 'Un petit sac à main au crochet marron chocolat, avec des anses tressées et un nœud de chaque côté. Disponible en deux formes : carrée ou ovale.',
+      en: 'A little chocolate-brown crochet handbag with braided handles and a bow on each side. Available in two shapes: square or oval.',
+      ar: 'حقيبة يد صغيرة من الكروشيه بلون بني شوكولاتة، بمقابض مضفّرة وفيونكة على كل جانب. متوفرة بشكلين: مربع أو بيضاوي.',
     },
     price: 50.5,
     images: [img('brown-mini-bag/product.jpg'), img('brown-mini-bag/product-2.jpg')],
     colors: [{ id: 'chocolate-brown', name: { fr: 'Marron chocolat', en: 'Chocolate brown', ar: 'بني شوكولاتة' }, swatch: '#4A2617' }],
+    // Each shape has its own photos; picking a shape goes back to its first photo.
+    option: {
+      label: { fr: 'Forme', en: 'Shape', ar: 'الشكل' },
+      choices: [
+        {
+          id: 'square',
+          label: { fr: 'Carré', en: 'Square', ar: 'مربع' },
+          price: 50.5,
+          images: [img('brown-mini-bag/product.jpg'), img('brown-mini-bag/product-2.jpg')],
+        },
+        {
+          id: 'oval',
+          label: { fr: 'Ovale', en: 'Oval', ar: 'بيضاوي' },
+          price: 50.5,
+          images: [img('brown-mini-bag/oval/product.jpg'), img('brown-mini-bag/oval/product-2.jpg')],
+        },
+      ],
+    },
   },
   {
     id: 'green-bag',
@@ -200,8 +225,27 @@ export const products: Product[] = [
     },
     price: 31.8,
     images: [img('baby-set/product.jpg')],
-    // The set fills the photo from top to bottom: frame slightly low so the booties stay whole.
-    imagePosition: 'center 60%',
-    colors: [{ id: 'red', name: { fr: 'Rouge', en: 'Red', ar: 'أحمر' }, swatch: '#B0151E' }],
+    colors: [
+      {
+        id: 'red',
+        name: { fr: 'Rouge', en: 'Red', ar: 'أحمر' },
+        swatch: '#B0151E',
+        // The set fills the photo from top to bottom: frame slightly low so the booties stay whole.
+        images: [{ src: img('baby-set/product.jpg'), position: 'center 60%' }],
+      },
+      {
+        id: 'white',
+        name: { fr: 'Blanc', en: 'White', ar: 'أبيض' },
+        swatch: '#F6F3EE',
+        price: 53.3,
+        images: [{ src: img('baby-set/white/product.jpg'), position: 'center center' }],
+        // A different set from the red one: no mittens in this one.
+        description: {
+          fr: "Un ensemble blanc au crochet : un bonnet à petites oreilles orné d'une fleur rouge, et des chaussons blancs assortis à bande rouge.",
+          en: 'A white crochet set: a hat with little ears and a red flower, with matching white booties edged with a red stripe.',
+          ar: 'طقم كروشيه أبيض: قبعة بأذنين صغيرتين تزيّنها وردة حمراء، مع حذاء صغير أبيض متناسق بشريط أحمر.',
+        },
+      },
+    ],
   },
 ];
