@@ -22,6 +22,15 @@ export const siteConfig = {
   /** Always written in Latin letters, in every language. */
   brandName: 'Yarn Corner by Nesslem',
 
+  /**
+   * The public address of the website (no "/" at the end). Used for the link preview on
+   * WhatsApp, Instagram and Facebook (og:url, og:image, canonical in index.html).
+   * If the site moves to another address (e.g. your own domain), change it only here.
+   */
+  siteUrl: 'https://yarncorner-bynesslem.vercel.app',
+  /** Image shown in the link preview (1200 x 630). */
+  shareImage: '/images/share.jpg',
+
   whatsappNumber: '21654268943',
   /** How the phone number is displayed on the website. */
   phoneDisplay: '+216 54 268 943',

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
 import path from 'node:path';
+import { siteConfig } from './src/config/site';
 
 const IMAGE_DIR = path.resolve(__dirname, 'public/images');
 const IMAGE_EXT = /\.(jpe?g|png|webp|avif|gif|svg)$/i;
@@ -37,10 +38,19 @@ function imageManifest(): Plugin {
     load(id) {
       if (id === resolvedId) return `export default ${JSON.stringify(listImages(IMAGE_DIR))};`;
     },
-    transformIndexHtml() {
-      // Use the real logo as favicon once it has been added; otherwise a neutral fallback icon.
-      const logo = listImages(IMAGE_DIR).find((p) => /^\/images\/logo\/logo\.(png|svg|webp|jpe?g)$/i.test(p));
-      return [{ tag: 'link', attrs: { rel: 'icon', href: logo ?? '/favicon.svg' }, injectTo: 'head' }];
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        // Link preview: fill %SITE_URL% and %SHARE_IMAGE% in index.html from src/config/site.ts.
+        const siteUrl = siteConfig.siteUrl.replace(/\/+$/, '');
+        const out = html.replaceAll('%SITE_URL%', siteUrl).replaceAll('%SHARE_IMAGE%', siteConfig.shareImage);
+        // Use the real logo as favicon once it has been added; otherwise a neutral fallback icon.
+        const logo = listImages(IMAGE_DIR).find((p) => /^\/images\/logo\/logo\.(png|svg|webp|jpe?g)$/i.test(p));
+        return {
+          html: out,
+          tags: [{ tag: 'link', attrs: { rel: 'icon', href: logo ?? '/favicon.svg' }, injectTo: 'head' }],
+        };
+      },
     },
     configureServer(server) {
       server.watcher.add(IMAGE_DIR);

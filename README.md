@@ -115,6 +115,19 @@ How ordering works:
 The Instagram icon in the menu, the footer icons and the contact cards appear automatically once configured.
 The announcement banner can be hidden with `showAnnouncement: false`; its text is in `src/i18n/`.
 
+### Link preview (WhatsApp, Instagram, Facebook)
+
+When the site link is shared, apps show `public/images/share.jpg` (1200 x 630: logo + burgundy bag).
+The site address is set once in `src/config/site.ts`:
+
+```ts
+siteUrl: 'https://yarncorner-bynesslem.vercel.app', // no "/" at the end
+```
+
+`npm run build` writes it into `og:url`, `og:image`, `twitter:image` and the canonical link of
+`index.html` (the `%SITE_URL%` placeholders). If the site moves to another address, change only this
+line. Apps keep old previews in cache for a while; Facebook's Sharing Debugger can refresh it.
+
 ---
 
 ## 4. Editing products, prices and descriptions
