@@ -61,6 +61,7 @@ the card, in that order, once they are listed in `src/data/products.ts`.
 | Burgundy bag | `burgundy-bag/product.jpg` | 42.700 DT |
 | Flower belt (Accessories) | `flower-belt/product.jpg` | 15.700 DT |
 | Crochet wrist cuffs (Accessories) | `wrist-cuffs/product.jpg` + `product-2.jpg` | 23.500 DT |
+| Crochet keychain (Accessories) – Cherry, Strawberry, Watermelon, Heart, Flower | `keychain/<design>/product.jpg` (watermelon also has `product-2.jpg`, the whole collage) | 7.000 DT |
 | Baby set – Red (Baby) | `baby-set/product.jpg` | 31.800 DT |
 | Baby set – White (Baby) | `baby-set/white/product.jpg` | 53.300 DT |
 

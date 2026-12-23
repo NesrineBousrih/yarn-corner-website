@@ -213,6 +213,58 @@ export const products: Product[] = [
     colors: [{ id: 'brown', name: { fr: 'Marron', en: 'Brown', ar: 'بني' }, swatch: '#4A2C22' }],
   },
 
+  {
+    id: 'keychain',
+    name: { fr: 'Porte-clés au crochet', en: 'Crochet Keychain', ar: 'علاقة مفاتيح كروشيه' },
+    category: 'accessories',
+    description: {
+      fr: 'De petits porte-clés au crochet, tout mignons, pour ajouter une touche de douceur à vos clés ou à votre sac. Cinq modèles au choix : cerise, fraise, pastèque, cœur ou fleur.',
+      en: 'Sweet little crochet keychains to add a touch of charm to your keys or your bag. Choose from five designs: cherry, strawberry, watermelon, heart or flower.',
+      ar: 'علاقات مفاتيح صغيرة ولطيفة من الكروشيه، تضيف لمسة رقيقة إلى مفاتيحك أو حقيبتك. اختر من خمسة أشكال: كرز، فراولة، بطيخ، قلب أو وردة.',
+    },
+    price: 7,
+    images: [{ src: img('keychain/cherry/product.jpg'), position: 'center 40%' }],
+    // Each design has its own photos; picking a design shows its first photo.
+    option: {
+      label: { fr: 'Modèle', en: 'Design', ar: 'الشكل' },
+      choices: [
+        {
+          id: 'cherry',
+          label: { fr: 'Cerise', en: 'Cherry', ar: 'كرز' },
+          price: 7,
+          // Slightly above center so the cherries and their leaves are clearly visible.
+          images: [{ src: img('keychain/cherry/product.jpg'), position: 'center 40%' }],
+        },
+        {
+          id: 'strawberry',
+          label: { fr: 'Fraise', en: 'Strawberry', ar: 'فراولة' },
+          price: 7,
+          images: [img('keychain/strawberry/product.jpg')],
+        },
+        {
+          id: 'watermelon',
+          label: { fr: 'Pastèque', en: 'Watermelon', ar: 'بطيخ' },
+          price: 7,
+          // 1 = close-up cropped from the collage, 2 = the whole collage, shown uncropped.
+          images: [img('keychain/watermelon/product.jpg'), { src: img('keychain/watermelon/product-2.jpg'), fit: 'contain' }],
+        },
+        {
+          id: 'heart',
+          label: { fr: 'Cœur', en: 'Heart', ar: 'قلب' },
+          price: 7,
+          // The hearts hang low in the photo: frame from the bottom so they are not cut.
+          images: [{ src: img('keychain/heart/product.jpg'), position: 'center bottom' }],
+        },
+        {
+          id: 'flower',
+          label: { fr: 'Fleur', en: 'Flower', ar: 'وردة' },
+          price: 7,
+          images: [img('keychain/flower/product.jpg')],
+        },
+      ],
+    },
+  },
+
   // ---------------- BABY ----------------
   {
     id: 'baby-set',
