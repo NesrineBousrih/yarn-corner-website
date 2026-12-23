@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { buildOrderMessage, getInstagramDmUrl, getWhatsAppUrl, type OrderSelection } from '@/utils/order';
 import { useToast } from './useToast';
 
@@ -12,15 +13,16 @@ async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 /**
- * Sends an order: WhatsApp (pre-filled message) when configured,
+ * Sends an order in the current language: WhatsApp (pre-filled message) when configured,
  * otherwise Instagram DM (message copied to the clipboard).
  */
 export function useOrder() {
   const toast = useToast();
+  const { lang, t } = useI18n();
 
   return useCallback(
     (selection: OrderSelection) => {
-      const message = buildOrderMessage(selection);
+      const message = buildOrderMessage(selection, lang);
 
       const whatsapp = getWhatsAppUrl(message);
       if (whatsapp) {
@@ -33,18 +35,13 @@ export function useOrder() {
         // Open the tab synchronously (inside the click) so popup blockers allow it.
         window.open(instagram, '_blank', 'noopener,noreferrer');
         void copyToClipboard(message).then((copied) =>
-          toast(
-            copied
-              ? 'Your order details were copied. Paste them in our Instagram chat to complete your order.'
-              : `In our Instagram chat, just tell us: ${selection.product.name} and the options you chose.`,
-            'success',
-          ),
+          toast(copied ? t.order.copied : t.order.instagramFallback(selection.product.name[lang]), 'success'),
         );
         return;
       }
 
-      toast('Online ordering is coming very soon. Thank you for your patience!');
+      toast(t.order.comingSoon);
     },
-    [toast],
+    [toast, lang, t],
   );
 }

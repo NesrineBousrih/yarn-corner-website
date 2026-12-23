@@ -14,18 +14,21 @@
  *
  *  When both are empty, the "Order Now" buttons show a friendly
  *  "ordering coming soon" message instead of a broken link.
+ *
+ *  All visible texts (announcement banner, menu, sections…) are in
+ *  src/i18n/fr.ts, en.ts and ar.ts.
  */
 export const siteConfig = {
+  /** Always written in Latin letters, in every language. */
   brandName: 'Yarn Corner by Nesslem',
-  location: 'Tunisia',
 
-  whatsappNumber: '21650973252',
+  whatsappNumber: '21654268943',
   /** How the phone number is displayed on the website. */
-  phoneDisplay: '+216 50 973 252',
+  phoneDisplay: '+216 54 268 943',
   instagramUsername: 'yarncorner_bynesslem',
 
-  /** Announcement banner text at the very top of the site. Set to '' to hide it. */
-  announcement: 'Handmade in Tunisia · Order easily via WhatsApp or Instagram',
+  /** Show the announcement banner at the very top of the site (its text is in src/i18n). */
+  showAnnouncement: true,
 
   // Image paths (files live in the /public folder). See README.md.
   logo: '/images/logo/logo.png',
@@ -35,9 +38,6 @@ export const siteConfig = {
   favoriteImage: '/images/favorites/favorite-piece.jpg',
 } as const;
 
-export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'collection', label: 'Our Collection' },
-  { id: 'about', label: 'About Us' },
-  { id: 'contact', label: 'Contact' },
-] as const;
+/** Sections linked from the menu. Their labels are in src/i18n (nav). */
+export const navSectionIds = ['home', 'collection', 'about', 'contact'] as const;
+export type NavSectionId = (typeof navSectionIds)[number];

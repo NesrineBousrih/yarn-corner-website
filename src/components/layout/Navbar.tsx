@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { navLinks } from '@/config/site';
+import { navSectionIds, siteConfig } from '@/config/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { getInstagramProfileUrl } from '@/utils/order';
 import { InstagramIcon } from '@/components/ui/BrandIcons';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 
-const sectionIds = navLinks.map((l) => l.id);
-
 export function Navbar() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const active = useActiveSection(sectionIds);
+  const active = useActiveSection(navSectionIds);
   const instagram = getInstagramProfileUrl();
 
   useEffect(() => {
@@ -39,39 +40,42 @@ export function Navbar() {
         scrolled || open ? 'border-blush bg-cream/90 shadow-[0_6px_24px_-18px_rgb(118_47_70/0.35)] backdrop-blur-md' : 'border-transparent bg-cream/70 backdrop-blur-sm'
       }`}
     >
-      <nav className="container-page flex h-[72px] items-center justify-between" aria-label="Main navigation">
-        <a href="#home" className="shrink-0" onClick={() => setOpen(false)} aria-label="Yarn Corner by Nesslem – Home">
+      <nav className="container-page flex h-[72px] items-center justify-between gap-3" aria-label={t.navAria.main}>
+        <a href="#home" className="shrink-0" onClick={() => setOpen(false)} aria-label={t.navAria.home(siteConfig.brandName)}>
           <Logo imageClassName="h-14 shadow-soft" />
         </a>
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.id}>
+          {navSectionIds.map((id) => (
+            <li key={id}>
               <a
-                href={`#${link.id}`}
-                aria-current={active === link.id ? 'true' : undefined}
-                className={`relative rounded-full px-4 py-2 text-[15px] transition-colors duration-200 hover:text-burgundy ${
-                  active === link.id ? 'text-burgundy' : 'text-ink/75'
+                href={`#${id}`}
+                aria-current={active === id ? 'true' : undefined}
+                className={`relative rounded-full px-3 py-2 text-[15px] whitespace-nowrap transition-colors duration-200 hover:text-burgundy lg:px-4 ${
+                  active === id ? 'text-burgundy' : 'text-ink/75'
                 }`}
               >
-                {link.label}
+                {t.nav[id]}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-4 -bottom-0.5 h-px origin-center bg-burgundy transition-transform duration-300 ${
-                    active === link.id ? 'scale-x-100' : 'scale-x-0'
+                  className={`absolute inset-x-3 -bottom-0.5 h-px origin-center bg-burgundy transition-transform duration-300 lg:inset-x-4 ${
+                    active === id ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
               </a>
             </li>
           ))}
+          <li className="ms-2">
+            <LanguageSwitcher />
+          </li>
           {instagram && (
-            <li className="ml-2">
+            <li className="ms-1">
               <a
                 href={instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow us on Instagram"
+                aria-label={t.navAria.instagram}
                 className="grid size-10 place-items-center rounded-full border border-burgundy/20 text-burgundy transition hover:border-burgundy hover:bg-white"
               >
                 <InstagramIcon size={18} />
@@ -80,10 +84,11 @@ export function Navbar() {
           )}
         </ul>
 
-        {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Mobile controls: the language switcher stays visible without opening the menu */}
+        <div className="flex items-center gap-1 md:hidden">
+          <LanguageSwitcher />
           {instagram && (
-            <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" className="grid size-10 place-items-center rounded-full text-burgundy">
+            <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label={t.navAria.instagram} className="grid size-10 place-items-center rounded-full text-burgundy">
               <InstagramIcon size={20} />
             </a>
           )}
@@ -92,7 +97,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? t.navAria.closeMenu : t.navAria.openMenu}
             className="grid size-10 place-items-center rounded-full text-burgundy transition hover:bg-petal"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -103,17 +108,17 @@ export function Navbar() {
       {/* Mobile menu */}
       <div id="mobile-menu" hidden={!open} className="border-t border-blush bg-cream md:hidden">
         <ul className="container-page flex flex-col py-3">
-          {navLinks.map((link) => (
-            <li key={link.id}>
+          {navSectionIds.map((id) => (
+            <li key={id}>
               <a
-                href={`#${link.id}`}
+                href={`#${id}`}
                 onClick={() => setOpen(false)}
                 className={`flex items-center justify-between rounded-xl px-3 py-3.5 font-serif text-xl transition hover:bg-petal ${
-                  active === link.id ? 'text-burgundy' : 'text-ink/80'
+                  active === id ? 'text-burgundy' : 'text-ink/80'
                 }`}
               >
-                {link.label}
-                {active === link.id && <span aria-hidden="true" className="size-1.5 rounded-full bg-burgundy" />}
+                {t.nav[id]}
+                {active === id && <span aria-hidden="true" className="size-1.5 rounded-full bg-burgundy" />}
               </a>
             </li>
           ))}

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, Info, X } from 'lucide-react';
+import { useI18n } from '@/i18n/LanguageProvider';
 
 type ToastTone = 'success' | 'info';
 interface ToastState {
@@ -13,6 +14,7 @@ const ToastContext = createContext<(message: string, tone?: ToastTone) => void>(
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null);
   const timer = useRef<number>();
+  const { t } = useI18n();
 
   const show = useCallback((message: string, tone: ToastTone = 'info') => {
     window.clearTimeout(timer.current);
@@ -39,8 +41,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="-mr-1 shrink-0 rounded-full p-1 text-muted transition hover:bg-petal hover:text-burgundy"
-              aria-label="Close notification"
+              className="-me-1 shrink-0 rounded-full p-1 text-muted transition hover:bg-petal hover:text-burgundy"
+              aria-label={t.toast.close}
             >
               <X size={16} />
             </button>

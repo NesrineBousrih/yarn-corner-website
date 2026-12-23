@@ -1,4 +1,5 @@
 import { siteConfig } from '../config/site';
+import { messages, type Lang } from '../i18n';
 import type { Product } from '../types/product';
 
 export interface OrderSelection {
@@ -7,10 +8,12 @@ export interface OrderSelection {
   optionChoiceId?: string;
 }
 
-export const PRICE_ON_REQUEST = 'Price on request';
-
-/** "48 DT", or "Price on request" when the price is not set. */
-export const formatPrice = (value?: number) => (value === undefined ? PRICE_ON_REQUEST : `${value} DT`);
+/**
+ * The one place prices are formatted: always 3 decimals, e.g. "48.500 DT".
+ * Undefined → "Price on request" in the given language.
+ */
+export const formatPrice = (value: number | undefined, lang: Lang) =>
+  value === undefined ? messages[lang].product.priceOnRequest : `${value.toFixed(3)} DT`;
 
 /** Price of a product, taking the selected option (e.g. strap) into account. Undefined = on request. */
 export function getPrice(product: Product, optionChoiceId?: string): number | undefined {
@@ -18,16 +21,19 @@ export function getPrice(product: Product, optionChoiceId?: string): number | un
   return choice ? choice.price : product.price;
 }
 
-export function buildOrderMessage({ product, colorId, optionChoiceId }: OrderSelection): string {
+export function buildOrderMessage({ product, colorId, optionChoiceId }: OrderSelection, lang: Lang): string {
+  const t = messages[lang].order;
   const color = product.colors?.find((c) => c.id === colorId) ?? (product.colors?.length === 1 ? product.colors[0] : undefined);
   const choice = product.option?.choices.find((c) => c.id === optionChoiceId);
   const price = getPrice(product, optionChoiceId);
 
-  const lines = [`Hello ${siteConfig.brandName}! ♡`, 'I would love to place an order:', '', `• Product: ${product.name}`];
-  if (color) lines.push(`• Color: ${color.name}`);
-  if (product.option && choice) lines.push(`• ${product.option.label}: ${choice.label}`);
-  lines.push(price === undefined ? '• Price: could you please tell me the price?' : `• Price: ${formatPrice(price)}`);
-  lines.push('', 'Could you please confirm my order? Thank you!');
+  const line = (label: string, value: string) => `• ${label}${t.separator}${value}`;
+
+  const lines = [t.greeting(siteConfig.brandName), t.intro, '', line(t.product, product.name[lang])];
+  if (color) lines.push(line(t.color, color.name[lang]));
+  if (product.option && choice) lines.push(line(product.option.label[lang], choice.label[lang]));
+  lines.push(line(t.price, price === undefined ? t.askPrice : formatPrice(price, lang)));
+  lines.push('', t.confirm);
   return lines.join('\n');
 }
 

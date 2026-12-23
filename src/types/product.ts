@@ -1,46 +1,63 @@
+import type { Localized } from '../i18n';
+
+export type ImageFit = 'cover' | 'contain';
+
+/**
+ * A photo, relative to /public: either just its path, or an object to frame
+ * that one photo differently, e.g. { src: '…/product-4.jpg', fit: 'contain' } for a collage.
+ */
+export type ProductImage = string | { src: string; fit?: ImageFit; position?: string };
+
 export interface ProductColor {
   id: string;
-  /** Name shown to customers and in the order message. */
-  name: string;
-  /** Swatch color shown in the color selector (approximate). */
+  /** Name shown to customers and in the order message, in every language. */
+  name: Localized;
+  /** Swatch shown in the color selector (approximate). Any CSS background works, gradients included. */
   swatch: string;
-  /** Photo for this color, relative to /public. Falls back to the product image. */
-  image?: string;
+  /** Photos for this color, relative to /public. Falls back to the product photos. */
+  images?: ProductImage[];
 }
 
 export interface ProductOptionChoice {
   id: string;
-  label: string;
+  label: Localized;
   /** Full price in DT when this choice is selected. */
   price: number;
 }
 
 export interface ProductOption {
   /** e.g. "Shoulder strap" */
-  label: string;
+  label: Localized;
   choices: ProductOptionChoice[];
 }
 
-export type ProductCategory = 'Clutches' | 'Bags';
+/** Category ids never change; their labels are translated in src/i18n. */
+export type ProductCategory = 'clutches' | 'bags' | 'accessories' | 'baby';
 
 export interface Product {
   id: string;
-  name: string;
+  name: Localized;
   category: ProductCategory;
-  description: string;
+  description: Localized;
   /**
    * Price in DT. Leave it out (undefined) to show "Price on request".
    * If `option` is set, the selected choice's price is used instead.
    */
   price?: number;
-  /** Main photo, relative to /public, e.g. "/images/products/blue-bag/product.jpg". */
-  image?: string;
+  /** Photos, relative to /public. Two or more show a small gallery on the card. */
+  images?: ProductImage[];
   /**
    * Optional photo framing (CSS object-position), e.g. "center 40%" to show
    * a bit more of the top. Defaults to "center".
    */
   imagePosition?: string;
-  /** One color = shown as info. Several colors = customer picks one. */
+  /**
+   * Default framing for this product's photos. 'cover' (default) fills the frame and may crop
+   * the edges; 'contain' shows the whole photo on the soft pink background (e.g. for a collage).
+   * A single photo can override it: { src, fit }.
+   */
+  imageFit?: ImageFit;
+  /** One color = shown as info. Several colors = customer picks one, and the photo follows. */
   colors?: ProductColor[];
   /** A choice that changes the price (e.g. with / without strap). */
   option?: ProductOption;

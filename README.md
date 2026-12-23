@@ -34,30 +34,43 @@ Until a photo is added, an elegant "Photo coming soon" placeholder is shown (in 
 displays the exact path it expects).
 
 All photos below are already in place. To replace one, overwrite the file with the same name.
+Extra photos named `product-2.jpg`, `product-3.jpg`… (next to `product.jpg`) show a small gallery on
+the card, in that order, once they are listed in `src/data/products.ts`.
 
-| What | File | Price |
+| What | File(s) | Price |
 |---|---|---|
 | Official logo | `public/images/logo/logo.png` | |
 | Homepage main photo | set in `src/config/site.ts` → `heroImage` (currently the burgundy bag) | |
 | Our Favourite Piece | `public/images/favorites/favorite-piece.jpg` | |
-| Clutch – Burgundy | `public/images/products/clutch/burgundy/product.jpg` | 48 DT / 50 DT with strap |
-| Clutch – Gold | `public/images/products/clutch/gold/product.jpg` | 48 / 50 DT |
-| Clutch – Green | `public/images/products/clutch/green/product.jpg` | 48 / 50 DT |
-| Clutch – Black | `public/images/products/clutch/black/product.jpg` | 48 / 50 DT |
-| Clutch – Pink | `public/images/products/clutch/pink/product.jpg` | 48 / 50 DT |
-| Bag – Black | `public/images/products/black-bag/product.jpg` | 37 DT |
-| Bag – Lemon Yellow | `public/images/products/lemon-yellow-bag/product.jpg` | 35 DT |
-| Bag – Brown | `public/images/products/brown-bag/product.jpg` | 32 DT |
-| Bag – Green | `public/images/products/green-bag/product.jpg` | 68 DT |
-| Bag – Blue | `public/images/products/blue-bag/product.jpg` | 29 DT |
-| Bag – White | `public/images/products/white-bag/product.jpg` | Price on request |
-| Bag – Burgundy | `public/images/products/burgundy-bag/product.jpg` | 42 DT |
+| Clutch – Burgundy | `public/images/products/clutch/burgundy/product.jpg` | 48.500 DT / 50.500 DT with strap |
+| Clutch – Gold | `clutch/gold/product.jpg` + `product-2.jpg` | 48.500 / 50.500 DT |
+| Clutch – Green | `clutch/green/product.jpg` + `product-2.jpg` | 48.500 / 50.500 DT |
+| Clutch – Black | `clutch/black/product.jpg` | 48.500 / 50.500 DT |
+| Clutch – Pink | `clutch/pink/product.jpg` | 48.500 / 50.500 DT |
+| Fringe bag – Brick red (shown first) | `fringe-bag/brick-red/product.jpg` | 37.900 DT |
+| Fringe bag – Sky blue | `fringe-bag/sky-blue/product.jpg` | 37.900 DT |
+| Fringe bag – Black | `fringe-bag/black/product.jpg` | 37.900 DT |
+| Lemon yellow bag | `lemon-yellow-bag/product.jpg` + `product-2.jpg` | 35.500 DT |
+| Brown bag | `brown-bag/product.jpg` | 32.900 DT |
+| Brown mini bag | `brown-mini-bag/product.jpg` + `product-2.jpg` | 50.500 DT |
+| Green bag | `green-bag/product.jpg` + `product-2.jpg` + `product-3.jpg` + `product-4.jpg` (collage, shown whole) | 68.500 DT |
+| Royal blue bag | `blue-bag/product.jpg` | 29.900 DT |
+| White bag | `white-bag/product.jpg` + `product-2.jpg` | Price on request |
+| Burgundy bag | `burgundy-bag/product.jpg` | 42.700 DT |
+| Flower belt (Accessories) | `flower-belt/product.jpg` | 15.700 DT |
+| Crochet wrist cuffs (Accessories) | `wrist-cuffs/product.jpg` + `product-2.jpg` | 23.500 DT |
+| Baby set (Baby) | `baby-set/product.jpg` | 31.800 DT |
+
+Paths without a folder prefix are inside `public/images/products/`.
 
 To use a dedicated homepage photo instead, put it at `public/images/hero/hero.jpg` and set
 `heroImage: '/images/hero/hero.jpg'` in `src/config/site.ts`.
 
 If a product is cropped awkwardly, add e.g. `imagePosition: 'center 35%'` to that product in
-`src/data/products.ts` (lower % shows more of the top of the photo).
+`src/data/products.ts` (lower % shows more of the top of the photo). For a collage or a photo that
+must never be cropped, write it as `{ src: '…/product-4.jpg', fit: 'contain' }` in the product's `images`
+(like the green bag's 4th photo): the whole photo is shown on the soft pink background.
+`imageFit: 'contain'` on the product applies it to all its photos.
 
 **Good to know**
 - `.jpg`, `.jpeg`, `.png` and `.webp` all work — only the name before the dot must match
@@ -73,7 +86,7 @@ If a product is cropped awkwardly, add e.g. `imagePosition: 'center 35%'` to tha
 Example (PowerShell) — copy a photo from your Downloads folder:
 
 ```powershell
-Copy-Item "$HOME\Downloads\my-gold-clutch.jpg" "public\images\products\clutch\gold\gold.jpg"
+Copy-Item "$HOME\Downloads\gold clutch.jpg" "public\images\products\clutch\gold\product.jpg"
 ```
 
 ---
@@ -83,35 +96,53 @@ Copy-Item "$HOME\Downloads\my-gold-clutch.jpg" "public\images\products\clutch\go
 Already configured in **`src/config/site.ts`**:
 
 ```ts
-whatsappNumber: '21650973252',            // 216 + 8-digit number, digits only → wa.me/21650973252
-phoneDisplay: '+216 50 973 252',          // how the number is shown on the site
+whatsappNumber: '21654268943',            // 216 + 8-digit number, digits only → wa.me/21654268943
+phoneDisplay: '+216 54 268 943',          // how the number is shown on the site
 instagramUsername: 'yarncorner_bynesslem' // → instagram.com/yarncorner_bynesslem/
 ```
 
 How ordering works:
-- **WhatsApp configured** → "Order Now" opens WhatsApp with a pre-written message
-  (product, color, strap option, price). A floating WhatsApp button also appears.
+- **WhatsApp configured** → "Order Now" opens WhatsApp with a pre-written message in the visitor's
+  language (product, color, strap option, price). A floating WhatsApp button also appears.
 - **Only Instagram configured** → "Order Now" opens an Instagram chat and copies the order message,
   ready to paste.
 - **Nothing configured** → customers see a friendly "ordering coming soon" message (no broken links).
 
 The Instagram icon in the menu, the footer icons and the contact cards appear automatically once configured.
-You can also edit the announcement banner text in the same file.
+The announcement banner can be hidden with `showAnnouncement: false`; its text is in `src/i18n/`.
 
 ---
 
 ## 4. Editing products, prices and descriptions
 
-Everything is in **`src/data/products.ts`** — names, prices (DT), descriptions, colors and photo paths.
-Each product has a `category` (`'Clutches'` or `'Bags'`), which drives the filter buttons.
-To show "Price on request", simply leave out the `price` line (like the white bag). When you know
-its price, add e.g. `price: 40,`.
-The clutch's strap option is defined there too (48 DT without strap / 50 DT with strap); the price
-on the card and in the order message updates automatically.
+Everything is in **`src/data/products.ts`**: names, prices (DT), descriptions, colors and photo paths.
+Every text is written in the three languages: `{ fr: '…', en: '…', ar: '…' }`.
+
+- Each product has a `category` id: `'clutches'`, `'bags'`, `'accessories'` or `'baby'`. The ids
+  never change; the labels shown on the site are translated in `src/i18n/`.
+- Write prices as numbers, e.g. `price: 37.9`. The site always shows 3 decimals: **37.900 DT**.
+- To show "Price on request", leave out the `price` line (like the white bag). When you know
+  its price, add e.g. `price: 40,`.
+- A product with several `colors`, each with its own `images`, shows a color selector, and the photo
+  follows the chosen color (like the clutch and the fringe bag).
+- The clutch's strap option is defined there too (48.500 DT without strap / 50.500 DT with strap); the price
+  on the card and in the order message updates automatically.
 
 ---
 
-## 5. Project structure
+## 5. Languages (French, English, Arabic)
+
+French is the default. Visitors switch with the **FR / EN / ع** buttons in the menu, and their choice
+is remembered. Arabic switches the whole page to right-to-left.
+
+- Website texts: `src/i18n/fr.ts`, `src/i18n/en.ts`, `src/i18n/ar.ts`. The three files must have the
+  same keys: if a translation is missing, `npm run build` shows an error.
+- Product texts: in `src/data/products.ts` (see above).
+- The brand name always stays in Latin letters.
+
+---
+
+## 6. Project structure
 
 ```
 yarn-corner-website/
@@ -119,12 +150,13 @@ yarn-corner-website/
 │   ├── favicon.svg              # temporary tab icon (replaced by your logo automatically)
 │   └── images/                  # ← YOUR PHOTOS GO HERE (see section 2)
 ├── src/
-│   ├── config/site.ts           # ← WhatsApp, Instagram, banner text, logo/hero paths
-│   ├── data/products.ts         # ← products, prices, colors, descriptions
+│   ├── config/site.ts           # ← WhatsApp, Instagram, logo/hero paths
+│   ├── data/products.ts         # ← products, prices, colors, descriptions (fr/en/ar)
+│   ├── i18n/                    # ← website texts: fr.ts, en.ts, ar.ts + language switching
 │   ├── components/
-│   │   ├── layout/              # AnnouncementBar, Navbar, Footer, FloatingWhatsApp, Logo
+│   │   ├── layout/              # AnnouncementBar, Navbar, LanguageSwitcher, Footer, FloatingWhatsApp, Logo
 │   │   ├── sections/            # Hero, FavoritePiece, Collection (with filters), About, Contact
-│   │   ├── product/             # ProductCard, ColorSelector, OptionSelector
+│   │   ├── product/             # ProductCard, ProductGallery, ColorSelector, OptionSelector
 │   │   └── ui/                  # SmartImage (photo/placeholder), SectionHeading, brand icons
 │   ├── hooks/                   # ordering, notifications, active menu section
 │   ├── utils/                   # order message + links, image detection
@@ -139,4 +171,5 @@ yarn-corner-website/
 
 **Brand colors** (in `src/styles/index.css`): blush `#F8DDE7`, baby pink `#F5C6D6`,
 pastel pink `#FCEBF1`, cream `#FFF9F5`, burgundy `#762F46`, soft rose `#E9A9BE`, white.
-**Fonts:** Cormorant Garamond (headings) and Jost (text), from Google Fonts.
+**Fonts:** Cormorant Garamond (headings) and Jost (text); in Arabic, Amiri (headings) and Tajawal
+(text). All from Google Fonts.

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Camera } from 'lucide-react';
 import { resolveImage } from '@/utils/images';
+import { useI18n } from '@/i18n/LanguageProvider';
 
 interface SmartImageProps {
   /** Expected path in /public, e.g. "/images/products/blue-bag/product.jpg". */
@@ -12,13 +13,16 @@ interface SmartImageProps {
   placeholderLabel?: string;
   /** CSS object-position, e.g. "center 40%". Defaults to center. */
   position?: string;
+  /** 'cover' (default) fills the frame; 'contain' shows the whole photo. */
+  fit?: 'cover' | 'contain';
 }
 
 /**
  * Shows the real photo when it exists in /public, otherwise an elegant placeholder.
  * In development the placeholder also shows where to put the photo.
  */
-export function SmartImage({ src, alt, className = '', priority, placeholderLabel = 'Photo coming soon', position }: SmartImageProps) {
+export function SmartImage({ src, alt, className = '', priority, placeholderLabel, position, fit = 'cover' }: SmartImageProps) {
+  const { t } = useI18n();
   const resolved = resolveImage(src);
   const [failed, setFailed] = useState<string | null>(null);
 
@@ -33,19 +37,19 @@ export function SmartImage({ src, alt, className = '', priority, placeholderLabe
         {...(priority ? { fetchpriority: 'high' } : {})}
         onError={() => setFailed(resolved)}
         style={position ? { objectPosition: position } : undefined}
-        className={`h-full w-full animate-fade-in object-cover object-center ${className}`}
+        className={`h-full w-full animate-fade-in object-center ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${className}`}
       />
     );
   }
 
-  return <ImagePlaceholder label={placeholderLabel} hint={src} alt={alt} />;
+  return <ImagePlaceholder label={placeholderLabel ?? t.image.comingSoon} hint={src} aria={t.image.comingSoonAria(alt)} />;
 }
 
-function ImagePlaceholder({ label, hint, alt }: { label: string; hint?: string; alt: string }) {
+function ImagePlaceholder({ label, hint, aria }: { label: string; hint?: string; aria: string }) {
   return (
     <div
       role="img"
-      aria-label={`${alt} (photo coming soon)`}
+      aria-label={aria}
       className="relative flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden bg-linear-to-br from-petal via-blush/70 to-petal p-6 text-center"
     >
       {/* soft knit-like dotted texture */}
@@ -62,7 +66,7 @@ function ImagePlaceholder({ label, hint, alt }: { label: string; hint?: string; 
       </span>
       <span className="relative font-serif text-lg text-burgundy/80 italic">{label}</span>
       {import.meta.env.DEV && hint && (
-        <code className="relative max-w-full rounded-md bg-white/70 px-2 py-1 text-[10px] break-all text-muted">
+        <code dir="ltr" className="relative max-w-full rounded-md bg-white/70 px-2 py-1 text-[10px] break-all text-muted">
           public{hint}
         </code>
       )}

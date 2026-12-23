@@ -1,29 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yarn Corner by Nesslem | Handmade Crochet Bags in Tunisia</title>
+    <title>Yarn Corner by Nesslem | Sacs et pochettes au crochet faits main en Tunisie</title>
     <meta
       name="description"
-      content="Yarn Corner by Nesslem: unique handmade crochet clutches and bags, carefully handcrafted in Tunisia. Discover our collection and order via WhatsApp or Instagram."
+      content="Yarn Corner by Nesslem : pochettes, sacs et accessoires au crochet, uniques et faits main en Tunisie. Découvrez la collection et commandez par WhatsApp ou Instagram."
     />
     <meta name="theme-color" content="#FCEBF1" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yarn Corner by Nesslem" />
-    <meta property="og:title" content="Yarn Corner by Nesslem | Handmade Crochet" />
+    <meta property="og:title" content="Yarn Corner by Nesslem | Crochet fait main" />
     <meta
       property="og:description"
-      content="Handmade with love, made to be yours. Unique crochet pieces handcrafted in Tunisia."
+      content="Fait main avec amour, créé pour vous. Des pièces uniques au crochet, façonnées en Tunisie."
     />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_TN" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fonts: Cormorant Garamond (headings) + Jost (body) -->
+    <!-- Apply the saved language before the first paint (no flash of the wrong direction). -->
+    <script>
+      try {
+        var l = localStorage.getItem('yarn-corner-lang');
+        if (l === 'en' || l === 'ar') {
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Fonts: Cormorant Garamond (headings) + Jost (body); Arabic: Amiri (headings) + Tajawal (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>

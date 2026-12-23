@@ -14,6 +14,7 @@
 
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
 
   --shadow-soft: 0 12px 32px -16px rgb(118 47 70 / 0.22);
   --shadow-lift: 0 24px 48px -20px rgb(118 47 70 / 0.32);
@@ -73,6 +74,24 @@
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-burgundy/30 bg-white/60 px-6 py-3 text-sm font-medium text-burgundy transition duration-300 hover:border-burgundy hover:bg-white;
   }
+}
+
+/* ---------- Arabic (right-to-left) ----------
+   Amiri for headings, Tajawal for text. Letter-spacing breaks the joined
+   Arabic letters and italics do not suit the script, so both are removed. */
+html[lang='ar'] {
+  --font-serif: 'Amiri', 'Tajawal', serif;
+  --font-sans: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+}
+html[lang='ar'] * {
+  letter-spacing: 0 !important;
+}
+html[lang='ar'] :is(em, i, .italic) {
+  font-style: normal !important;
+}
+/* Arabic letters are taller: give headings room so nothing is clipped. */
+html[lang='ar'] :is(h1, h2, h3) {
+  line-height: 1.45 !important;
 }
 
 /* ---------- Accessibility: reduced motion ---------- */

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { useI18n } from '@/i18n/LanguageProvider';
 import { getInstagramProfileUrl, getInstagramUsername, getWhatsAppUrl } from '@/utils/order';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { InstagramIcon, WhatsAppIcon } from '@/components/ui/BrandIcons';
@@ -9,22 +10,29 @@ interface ContactCardProps {
   icon: ReactNode;
   title: string;
   detail: string;
+  /** Phone numbers and @usernames always read left-to-right. */
+  detailLtr?: boolean;
   href?: string | null;
   cta?: string;
 }
 
-function ContactCard({ icon, title, detail, href, cta }: ContactCardProps) {
+function ContactCard({ icon, title, detail, detailLtr, href, cta }: ContactCardProps) {
   const content = (
     <>
       <span className="grid size-14 place-items-center rounded-full bg-petal text-burgundy transition duration-300 group-hover:bg-burgundy group-hover:text-cream">
         {icon}
       </span>
       <h3 className="mt-6 text-2xl font-semibold text-ink">{title}</h3>
-      <p className="mt-1.5 text-sm break-words text-muted">{detail}</p>
+      <p className="mt-1.5 text-sm break-words text-muted" dir={detailLtr ? 'ltr' : undefined}>
+        {detail}
+      </p>
       {href && cta && (
         <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy">
           {cta}
-          <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight
+            size={16}
+            className="transition-transform duration-300 rtl:-scale-x-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+          />
         </span>
       )}
     </>
@@ -41,33 +49,36 @@ function ContactCard({ icon, title, detail, href, cta }: ContactCardProps) {
 }
 
 export function Contact() {
+  const { t } = useI18n();
   const instagram = getInstagramProfileUrl();
   const username = getInstagramUsername();
-  const whatsapp = getWhatsAppUrl(`Hello ${siteConfig.brandName}! I would like some information.`);
+  const whatsapp = getWhatsAppUrl(t.whatsapp.info(siteConfig.brandName));
 
   return (
     <section id="contact" className="bg-cream py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading eyebrow="Contact" title="We'd love to hear from you">
-          For orders, questions or a little chat about your favorite colors, send us a message.
+        <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title}>
+          {t.contact.intro}
         </SectionHeading>
 
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3">
           <ContactCard
             icon={<InstagramIcon size={24} />}
-            title="Instagram"
-            detail={username ? `@${username}` : 'Link coming soon'}
+            title={t.contact.instagram}
+            detail={username ? `@${username}` : t.contact.instagramSoon}
+            detailLtr={Boolean(username)}
             href={instagram}
-            cta="Follow us"
+            cta={t.contact.follow}
           />
           <ContactCard
             icon={<WhatsAppIcon size={24} />}
-            title="WhatsApp"
-            detail={whatsapp ? siteConfig.phoneDisplay : 'Coming soon'}
+            title={t.contact.whatsapp}
+            detail={whatsapp ? siteConfig.phoneDisplay : t.contact.whatsappSoon}
+            detailLtr={Boolean(whatsapp)}
             href={whatsapp}
-            cta="Chat with us"
+            cta={t.contact.chat}
           />
-          <ContactCard icon={<MapPin size={24} strokeWidth={1.6} />} title="Location" detail={`Handmade in ${siteConfig.location}`} />
+          <ContactCard icon={<MapPin size={24} strokeWidth={1.6} />} title={t.contact.locationTitle} detail={t.contact.locationDetail} />
         </div>
       </div>
     </section>

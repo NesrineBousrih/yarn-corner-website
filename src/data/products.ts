@@ -4,102 +4,204 @@ import type { Product, ProductCategory } from '../types/product';
  * ============================================================
  *  PRODUCT CATALOGUE — edit names, prices, descriptions here
  * ============================================================
- *  - Prices are in Tunisian dinars (DT).
+ *  - Prices are in Tunisian dinars (DT), e.g. 48.5 is shown as "48.500 DT".
  *  - Remove the `price` line to show "Price on request".
- *  - Image paths point to files inside the /public folder.
- *    .jpg, .jpeg, .png or .webp all work as long as the name matches.
+ *  - Every text is written in French, English and Arabic: { fr, en, ar }.
+ *  - Image paths point to files inside the /public folder. Two photos or more
+ *    show a small gallery. A color with its own `images` changes the photo.
  *  - To add a product, copy one block, change its values and give it a unique `id`.
  */
 
-/** Order of the category filters and groups on the website. */
-export const categories: ProductCategory[] = ['Clutches', 'Bags'];
+/** Order of the category filters and groups on the website. Labels are in src/i18n. */
+export const categories: ProductCategory[] = ['clutches', 'bags', 'accessories', 'baby'];
+
+const img = (path: string) => `/images/products/${path}`;
 
 export const products: Product[] = [
   // ---------------- CLUTCHES ----------------
   {
     id: 'clutch',
-    name: 'Clutch',
-    category: 'Clutches',
-    description: 'A handmade crochet clutch, available in five colors, with or without a shoulder strap.',
-    price: 48,
+    name: { fr: 'Pochette', en: 'Clutch', ar: 'حقيبة كلاتش' },
+    category: 'clutches',
+    description: {
+      fr: "Une pochette au crochet à la forme douce et arrondie, ornée d'une petite plaque dorée. Disponible en cinq couleurs, avec ou sans bandoulière.",
+      en: 'A crochet clutch with a soft, rounded shape and a little gold label. Available in five colors, with or without a shoulder strap.',
+      ar: 'حقيبة كلاتش من الكروشيه بشكل ناعم مستدير وشارة ذهبية صغيرة. متوفرة بخمسة ألوان، مع حزام كتف أو بدونه.',
+    },
+    price: 48.5,
     colors: [
-      { id: 'burgundy', name: 'Burgundy', swatch: '#6E1F33', image: '/images/products/clutch/burgundy/product.jpg' },
-      { id: 'gold', name: 'Gold', swatch: '#B8973F', image: '/images/products/clutch/gold/product.jpg' },
-      { id: 'green', name: 'Green', swatch: '#4F6B2C', image: '/images/products/clutch/green/product.jpg' },
-      { id: 'black', name: 'Black', swatch: '#1E1C1E', image: '/images/products/clutch/black/product.jpg' },
-      { id: 'pink', name: 'Pink', swatch: '#B993AE', image: '/images/products/clutch/pink/product.jpg' },
+      { id: 'burgundy', name: { fr: 'Bordeaux', en: 'Burgundy', ar: 'عنابي' }, swatch: '#6E1F33', images: [img('clutch/burgundy/product.jpg')] },
+      { id: 'gold', name: { fr: 'Doré', en: 'Gold', ar: 'ذهبي' }, swatch: '#B8973F', images: [img('clutch/gold/product.jpg'), img('clutch/gold/product-2.jpg')] },
+      { id: 'green', name: { fr: 'Vert', en: 'Green', ar: 'أخضر' }, swatch: '#4F6B2C', images: [img('clutch/green/product.jpg'), img('clutch/green/product-2.jpg')] },
+      { id: 'black', name: { fr: 'Noir', en: 'Black', ar: 'أسود' }, swatch: '#1E1C1E', images: [img('clutch/black/product.jpg')] },
+      { id: 'pink', name: { fr: 'Rose', en: 'Pink', ar: 'وردي' }, swatch: '#C88E97', images: [img('clutch/pink/product.jpg')] },
     ],
     option: {
-      label: 'Shoulder strap',
+      label: { fr: 'Bandoulière', en: 'Shoulder strap', ar: 'حزام الكتف' },
       choices: [
-        { id: 'no-strap', label: 'Without strap', price: 48 },
-        { id: 'with-strap', label: 'With strap', price: 50 },
+        { id: 'no-strap', label: { fr: 'Sans bandoulière', en: 'Without strap', ar: 'بدون حزام' }, price: 48.5 },
+        { id: 'with-strap', label: { fr: 'Avec bandoulière', en: 'With strap', ar: 'مع حزام' }, price: 50.5 },
       ],
     },
   },
 
   // ---------------- BAGS ----------------
   {
-    id: 'black-bag',
-    name: 'Bag – Black',
-    category: 'Bags',
-    description: 'A handmade crochet bag in black.',
-    price: 37,
-    image: '/images/products/black-bag/product.jpg',
-    colors: [{ id: 'black', name: 'Black', swatch: '#1E1C1E' }],
+    id: 'fringe-bag',
+    name: { fr: 'Sac à franges', en: 'Fringe Bag', ar: 'حقيبة بالشراشيب' },
+    category: 'bags',
+    description: {
+      fr: "Un sac au crochet aux mailles en diagonale, avec de longues franges qui tombent de l'anse. Disponible en rouge brique, bleu ciel et noir.",
+      en: 'A crochet bag with diagonal stitches and long fringes falling from the handle. Available in brick red, sky blue and black.',
+      ar: 'حقيبة كروشيه بغرز مائلة وشراشيب طويلة تنسدل من المقبض. متوفرة بالأحمر القرميدي والأزرق السماوي والأسود.',
+    },
+    price: 37.9,
+    // The first color is selected when the page opens.
+    colors: [
+      { id: 'brick-red', name: { fr: 'Rouge brique', en: 'Brick red', ar: 'أحمر قرميدي' }, swatch: '#94301F', images: [img('fringe-bag/brick-red/product.jpg')] },
+      { id: 'sky-blue', name: { fr: 'Bleu ciel', en: 'Sky blue', ar: 'أزرق سماوي' }, swatch: '#3AA6C8', images: [img('fringe-bag/sky-blue/product.jpg')] },
+      { id: 'black', name: { fr: 'Noir', en: 'Black', ar: 'أسود' }, swatch: '#1E1C1E', images: [img('fringe-bag/black/product.jpg')] },
+    ],
   },
   {
     id: 'lemon-yellow-bag',
-    name: 'Bag – Lemon Yellow',
-    category: 'Bags',
-    description: 'A handmade crochet bag in lemon yellow.',
-    price: 35,
-    image: '/images/products/lemon-yellow-bag/product.jpg',
-    colors: [{ id: 'lemon-yellow', name: 'Lemon yellow', swatch: '#E6DB9A' }],
+    name: { fr: 'Sac jaune citron', en: 'Lemon Yellow Bag', ar: 'حقيبة صفراء ليمونية' },
+    category: 'bags',
+    description: {
+      fr: 'Un sac porté épaule au crochet, jaune citron tout doux, aux mailles bien rondes et à la longue anse, présenté avec un petit charm cerises au crochet.',
+      en: 'A soft lemon-yellow crochet shoulder bag with plump stitches and a long handle, shown with a little crochet cherry charm.',
+      ar: 'حقيبة كتف من الكروشيه بلون أصفر ليموني ناعم، بغرز ممتلئة ومقبض طويل، تظهر مع تعليقة كرز صغيرة من الكروشيه.',
+    },
+    price: 35.5,
+    images: [img('lemon-yellow-bag/product.jpg'), img('lemon-yellow-bag/product-2.jpg')],
+    colors: [{ id: 'lemon-yellow', name: { fr: 'Jaune citron', en: 'Lemon yellow', ar: 'أصفر ليموني' }, swatch: '#E6DB9A' }],
   },
   {
     id: 'brown-bag',
-    name: 'Bag – Brown',
-    category: 'Bags',
-    description: 'A handmade crochet bag in brown.',
-    price: 32,
-    image: '/images/products/brown-bag/product.jpg',
-    colors: [{ id: 'brown', name: 'Brown', swatch: '#3B2620' }],
+    name: { fr: 'Sac marron', en: 'Brown Bag', ar: 'حقيبة بنية' },
+    category: 'bags',
+    description: {
+      fr: 'Un cabas au crochet marron foncé, en maille ajourée, avec deux anses et un charm étoile au crochet.',
+      en: 'A dark brown crochet tote in an openwork stitch, with two handles and a crochet star charm.',
+      ar: 'حقيبة كروشيه بنية داكنة بغرز مفرّغة، بمقبضين وتعليقة نجمة من الكروشيه.',
+    },
+    price: 32.9,
+    images: [img('brown-bag/product.jpg')],
+    colors: [{ id: 'brown', name: { fr: 'Marron', en: 'Brown', ar: 'بني' }, swatch: '#3B2620' }],
+  },
+  {
+    id: 'brown-mini-bag',
+    name: { fr: 'Mini sac marron', en: 'Brown Mini Bag', ar: 'حقيبة صغيرة بنية' },
+    category: 'bags',
+    description: {
+      fr: 'Un petit sac à main au crochet marron chocolat, avec des anses tressées et un nœud de chaque côté.',
+      en: 'A little chocolate-brown crochet handbag with braided handles and a bow on each side.',
+      ar: 'حقيبة يد صغيرة من الكروشيه بلون بني شوكولاتة، بمقابض مضفّرة وفيونكة على كل جانب.',
+    },
+    price: 50.5,
+    images: [img('brown-mini-bag/product.jpg'), img('brown-mini-bag/product-2.jpg')],
+    colors: [{ id: 'chocolate-brown', name: { fr: 'Marron chocolat', en: 'Chocolate brown', ar: 'بني شوكولاتة' }, swatch: '#4A2617' }],
   },
   {
     id: 'green-bag',
-    name: 'Bag – Green',
-    category: 'Bags',
-    description: 'A handmade crochet bag in green.',
-    price: 68,
-    image: '/images/products/green-bag/product.jpg',
-    colors: [{ id: 'green', name: 'Green', swatch: '#8BAA2E' }],
+    name: { fr: 'Sac vert', en: 'Green Bag', ar: 'حقيبة خضراء' },
+    category: 'bags',
+    description: {
+      fr: "Un sac à main au crochet vert vif, aux grosses mailles moelleuses, avec une anse courte ornée d'un nœud.",
+      en: 'A bright green crochet handbag with chunky, plump stitches and a short handle finished with a bow.',
+      ar: 'حقيبة يد من الكروشيه بلون أخضر زاهٍ، بغرز كبيرة ممتلئة ومقبض قصير تزيّنه فيونكة.',
+    },
+    price: 68.5,
+    images: [
+      img('green-bag/product.jpg'),
+      img('green-bag/product-2.jpg'),
+      img('green-bag/product-3.jpg'),
+      // Photo 4 is a collage of three pictures: show it whole instead of cropping it.
+      { src: img('green-bag/product-4.jpg'), fit: 'contain' },
+    ],
+    colors: [{ id: 'green', name: { fr: 'Vert', en: 'Green', ar: 'أخضر' }, swatch: '#7E9B25' }],
   },
   {
     id: 'blue-bag',
-    name: 'Bag – Blue',
-    category: 'Bags',
-    description: 'A handmade crochet bag in blue.',
-    price: 29,
-    image: '/images/products/blue-bag/product.jpg',
-    colors: [{ id: 'blue', name: 'Blue', swatch: '#2C3E9E' }],
+    name: { fr: 'Sac bleu roi', en: 'Royal Blue Bag', ar: 'حقيبة زرقاء ملكية' },
+    category: 'bags',
+    description: {
+      fr: 'Un sac au crochet bleu roi, parsemé de petites perles, avec des anses découpées dans la maille.',
+      en: 'A royal blue crochet bag scattered with little pearls, with handles worked right into the stitches.',
+      ar: 'حقيبة كروشيه بالأزرق الملكي تزيّنها لآلئ صغيرة، بمقابض مدمجة في الغرز.',
+    },
+    price: 29.9,
+    images: [img('blue-bag/product.jpg')],
+    colors: [{ id: 'royal-blue', name: { fr: 'Bleu roi', en: 'Royal blue', ar: 'أزرق ملكي' }, swatch: '#2C3E9E' }],
   },
   {
     id: 'white-bag',
-    name: 'Bag – White',
-    category: 'Bags',
-    description: 'A handmade crochet bag in white.',
+    name: { fr: 'Sac blanc', en: 'White Bag', ar: 'حقيبة بيضاء' },
+    category: 'bags',
+    description: {
+      fr: "Un sac au crochet blanc aux formes arrondies et aux grosses mailles, avec un détail de chaîne dorée sur l'anse.",
+      en: 'A rounded white crochet bag with chunky stitches and a gold chain detail on the handle.',
+      ar: 'حقيبة كروشيه بيضاء بشكل مستدير وغرز كبيرة، مع تفصيلة سلسلة ذهبية على المقبض.',
+    },
     // price not confirmed yet → "Price on request"
-    image: '/images/products/white-bag/product.jpg',
-    colors: [{ id: 'white', name: 'White', swatch: '#F4F2EE' }],
+    images: [img('white-bag/product.jpg'), img('white-bag/product-2.jpg')], // 1 = bright light, 2 = darker
+    colors: [{ id: 'white', name: { fr: 'Blanc', en: 'White', ar: 'أبيض' }, swatch: '#F4F2EE' }],
   },
   {
     id: 'burgundy-bag',
-    name: 'Bag – Burgundy',
-    category: 'Bags',
-    description: 'A handmade crochet bag in burgundy.',
-    price: 42,
-    image: '/images/products/burgundy-bag/product.jpg',
-    colors: [{ id: 'burgundy', name: 'Burgundy', swatch: '#6E1F33' }],
+    name: { fr: 'Sac bordeaux', en: 'Burgundy Bag', ar: 'حقيبة عنابية' },
+    category: 'bags',
+    description: {
+      fr: "Un panier au crochet bordeaux avec deux anses rondes noires, présenté avec un foulard noué à l'anse.",
+      en: 'A burgundy crochet basket bag with two round black handles, shown with a scarf tied on the handle.',
+      ar: 'حقيبة سلة من الكروشيه باللون العنابي بمقبضين دائريين أسودين، تظهر مع وشاح معقود على المقبض.',
+    },
+    price: 42.7,
+    images: [img('burgundy-bag/product.jpg')],
+    colors: [{ id: 'burgundy', name: { fr: 'Bordeaux', en: 'Burgundy', ar: 'عنابي' }, swatch: '#6E1F33' }],
+  },
+
+  // ---------------- ACCESSORIES ----------------
+  {
+    id: 'flower-belt',
+    name: { fr: 'Ceinture fleurie', en: 'Flower Belt', ar: 'حزام الزهور' },
+    category: 'accessories',
+    description: {
+      fr: 'Une ceinture de petites fleurs au crochet, en lilas, crème et rose, à glisser dans les passants.',
+      en: 'A belt of little crochet flowers in lilac, cream and pink, to thread through your belt loops.',
+      ar: 'حزام من زهور صغيرة بالكروشيه بألوان الليلكي والكريمي والوردي، يُمرَّر عبر حلقات الحزام.',
+    },
+    price: 15.7,
+    images: [img('flower-belt/product.jpg')],
+  },
+  {
+    id: 'wrist-cuffs',
+    name: { fr: 'Manchettes au crochet', en: 'Crochet Wrist Cuffs', ar: 'أكمام كروشيه للمعصم' },
+    category: 'accessories',
+    description: {
+      fr: 'Des manchettes en dentelle ajourée au crochet, aux bords festonnés, à porter aux poignets. Vendues par paire.',
+      en: 'Openwork lace crochet cuffs with scalloped edges, worn on the wrists. Sold as a pair.',
+      ar: 'أكمام دانتيل مفرّغة من الكروشيه بحواف مموّجة، تُلبس على المعصمين. تُباع كزوج.',
+    },
+    price: 23.5,
+    images: [img('wrist-cuffs/product.jpg'), img('wrist-cuffs/product-2.jpg')],
+    colors: [{ id: 'brown', name: { fr: 'Marron', en: 'Brown', ar: 'بني' }, swatch: '#4A2C22' }],
+  },
+
+  // ---------------- BABY ----------------
+  {
+    id: 'baby-set',
+    name: { fr: 'Set bébé', en: 'Baby Set', ar: 'طقم للمواليد' },
+    category: 'baby',
+    description: {
+      fr: "Un ensemble rouge au crochet : un bonnet orné d'une fleur blanche, des moufles et des chaussons noués de petits nœuds blancs.",
+      en: 'A red crochet set: a bonnet with a white flower, plus mittens and booties finished with little white bows.',
+      ar: 'طقم كروشيه أحمر: قبعة تزيّنها وردة بيضاء، مع قفازين وحذاء صغير مزيّنة بفيونكات بيضاء صغيرة.',
+    },
+    price: 31.8,
+    images: [img('baby-set/product.jpg')],
+    // The set fills the photo from top to bottom: frame slightly low so the booties stay whole.
+    imagePosition: 'center 60%',
+    colors: [{ id: 'red', name: { fr: 'Rouge', en: 'Red', ar: 'أحمر' }, swatch: '#B0151E' }],
   },
 ];
