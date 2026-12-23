@@ -168,7 +168,7 @@ export const products: Product[] = [
       en: 'A rounded white crochet bag with chunky stitches and a gold chain detail on the handle.',
       ar: 'حقيبة كروشيه بيضاء بشكل مستدير وغرز كبيرة، مع تفصيلة سلسلة ذهبية على المقبض.',
     },
-    // price not confirmed yet → "Price on request"
+    price: 53.3,
     images: [img('white-bag/product.jpg'), img('white-bag/product-2.jpg')], // 1 = bright light, 2 = darker
     colors: [{ id: 'white', name: { fr: 'Blanc', en: 'White', ar: 'أبيض' }, swatch: '#F4F2EE' }],
   },
@@ -289,7 +289,6 @@ export const products: Product[] = [
         id: 'white',
         name: { fr: 'Blanc', en: 'White', ar: 'أبيض' },
         swatch: '#F6F3EE',
-        price: 53.3,
         images: [{ src: img('baby-set/white/product.jpg'), position: 'center center' }],
         // A different set from the red one: no mittens in this one.
         description: {

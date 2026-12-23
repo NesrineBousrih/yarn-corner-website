@@ -57,13 +57,13 @@ the card, in that order, once they are listed in `src/data/products.ts`.
 | Brown mini bag – Oval | `brown-mini-bag/oval/product.jpg` + `product-2.jpg` | 50.500 DT |
 | Green bag | `green-bag/product.jpg` + `product-2.jpg` + `product-3.jpg` + `product-4.jpg` (collage, shown whole) | 68.500 DT |
 | Royal blue bag | `blue-bag/product.jpg` | 29.900 DT |
-| White bag | `white-bag/product.jpg` + `product-2.jpg` | Price on request |
+| White bag | `white-bag/product.jpg` + `product-2.jpg` | 53.300 DT |
 | Burgundy bag | `burgundy-bag/product.jpg` | 42.700 DT |
 | Flower belt (Accessories) | `flower-belt/product.jpg` | 15.700 DT |
 | Crochet wrist cuffs (Accessories) | `wrist-cuffs/product.jpg` + `product-2.jpg` | 23.500 DT |
 | Crochet keychain (Accessories) – Cherry, Strawberry, Watermelon, Heart, Flower | `keychain/<design>/product.jpg` (watermelon also has `product-2.jpg`, the whole collage) | 7.000 DT |
 | Baby set – Red (Baby) | `baby-set/product.jpg` | 31.800 DT |
-| Baby set – White (Baby) | `baby-set/white/product.jpg` | 53.300 DT |
+| Baby set – White (Baby) | `baby-set/white/product.jpg` | 31.800 DT |
 
 Paths without a folder prefix are inside `public/images/products/`.
 
@@ -125,14 +125,14 @@ Every text is written in the three languages: `{ fr: '…', en: '…', ar: '…'
 - Each product has a `category` id: `'clutches'`, `'bags'`, `'accessories'` or `'baby'`. The ids
   never change; the labels shown on the site are translated in `src/i18n/`.
 - Write prices as numbers, e.g. `price: 37.9`. The site always shows 3 decimals: **37.900 DT**.
-- To show "Price on request", leave out the `price` line (like the white bag). When you know
+- To show "Price on request", leave out the `price` line. When you know
   its price, add e.g. `price: 40,`.
 - A product with several `colors`, each with its own `images`, shows a color selector, and the photo
   follows the chosen color (like the clutch and the fringe bag).
 - The clutch's strap option is defined there too (48.500 DT without strap / 50.500 DT with strap); the price
   on the card and in the order message updates automatically.
 - An option choice can have its own `images` (like the mini bag's square and oval shapes): picking it
-  changes the photos. A color can have its own `price` and `description` (like the white baby set).
+  changes the photos. A color can have its own `price` and `description` (the white baby set has its own description).
 
 ---
 
